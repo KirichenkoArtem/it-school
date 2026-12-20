@@ -1,0 +1,40 @@
+body {
+    height: 100dvh;
+    background-color: antiquewhite;
+    display: flex;
+}
+
+
+.posts-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 20px;
+    align-items: baseline;
+}
+
+.post {
+    align-self: center;
+    padding: 20px;
+    width: 15dvw;
+    background-color: bisque;
+    border-radius: 25px;
+    border-color: rgb(235, 186, 126);
+    border-width: 5px;
+    border-style: solid;
+    align-content: space-between;
+}
+
+.post-title {
+    font-size: large;
+    font-weight: 900;
+}
+
+.post-body {
+    font-weight: 300;
+}
+
+.post-owner {
+    font-weight: 700;
+}

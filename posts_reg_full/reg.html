@@ -64,10 +64,15 @@
         location.href = "./reg.html"
     }
 
-    var inputForm = document.querySelector("form.input-container")
+    let inputForm = document.querySelector("form.input-container")
     inputForm.addEventListener("submin", (e) => {
         e.preventDefault()
         alert(Object.fromEntries(new FormData(e.target)))
+    })
+    
+    let allInputs = document.querySelectorAll("input").forEach(input => {
+        input.style.background = "#fff"
+        input.style.color = "#000"
     })
 </script>
 </html>
