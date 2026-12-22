@@ -1,0 +1,72 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <style>
+            body {
+                background-color: antiquewhite;
+            }
+            .selected {
+                background: rgb(14, 226, 113);
+            }
+            li {
+                cursor: pointer;
+                margin-top: 10px;
+                width: max-content;
+                background-color: rgb(233, 209, 178);
+                padding: 3px;
+            }
+        </style>
+    </head>
+    <body>
+
+        Кликни на элемент списка, чтобы выделить его.
+        <br>
+
+        <ul id="ul">
+            <li class="">Кристофер Робин</Li>
+            <li>Винни Пух</Li>
+            <li>Тигра</Li>
+            <li>Кенга</li>
+            <li>Кролик. Просто Кролик.</li>
+        </uL>
+
+        <script>
+            var list = document.querySelector("#ul")
+            var selectedList = []
+            var doublePressed = false
+            
+            window.addEventListener("keydown", (key) => {
+                if (key.code === "ControlLeft" || key.code === "MetaLeft"){
+                    doublePressed = true
+                }
+            })
+            window.addEventListener("keyup", (key) => {
+                if (key.code === "ControlLeft" || key.code === "MetaLeft"){
+                    doublePressed = false
+                }
+            })
+            Array.from(list.children).forEach(element => {
+                element.onclick = () => {
+                    console.log(doublePressed)
+                    if (!doublePressed) {
+                        selectedList.forEach(elem => {
+                            if(elem !== element){
+                                elem.className = elem.className.replace(" selected", "")
+                            }
+                        })
+                        selectedList = []
+                    }
+                    if(element.className.includes(" selected")){
+                        element.className = element.className.replace(" selected", "")
+                        selectedList.filter(item => item !== element)
+                    } else {
+                        element.className = element.className + " selected"
+                        selectedList.push(element)
+                    }
+                }
+            });
+        </script>
+
+    </body>
+</html>
